@@ -1,4 +1,4 @@
-
+# generates answer with the help of GEMINI
 """Answer a question from retrieved clauses, or refuse (Day 7)."""
 # This file will contain the logic that asks Gemini to
 # answer a question using the clauses retrieved by our existing RAG pipeline.
