@@ -6,7 +6,11 @@ from pathlib import Path
 
 from clauselens.classify.classifier import classify_document
 from clauselens.extraction.extract import extract_fact, ExtractionError
-from clauselens.extraction.verify import build_page_text, verify_quote
+from clauselens.extraction.verify import (
+    build_page_text,
+    find_quote_page,
+    verify_quote,
+)
 from clauselens.ingest.parser import parse_pdf
 from clauselens.ingest.chunker import groupBlocks_toClauses
 from clauselens.qa.answer import answer_question
@@ -111,10 +115,17 @@ def analyze_document(
             facts[field] = fact
 
             # 6. Verify the extracted quote against its page.
-            quote_checks[field] = verify_quote(
-                fact,
-                page_text,
-            )
+            check = verify_quote(fact, page_text)
+
+            # A quote that exists on a different page only has the wrong page
+            # number. Take the real page from the PDF text, then check again.
+            if check == "wrong_page":
+                real_page = find_quote_page(fact.line, page_text)
+                if real_page is not None:
+                    fact.page = real_page
+                    check = verify_quote(fact, page_text)
+
+            quote_checks[field] = check
 
         except ExtractionError as error:
             errors[field] = str(error)

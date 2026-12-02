@@ -1,0 +1,27 @@
+# Run everything with:  docker compose up --build
+#   API:  http://localhost:8000      (Swagger at /docs)
+#   App:  http://localhost:5173
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env # holds the Gemini key; it is not copied into the image
+    volumes:
+      - ./data:/app/data # uploaded PDFs and the SQLite database
+      - ./.cache:/app/.cache # Gemini response cache (saves repeat calls)
+      - model-cache:/root/.cache # Docling downloads its models here on first use
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000 # the browser calls the API on your machine
+    ports:
+      # Port 5173 on purpose: the API's CORS setting allows http://localhost:5173.
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  model-cache:

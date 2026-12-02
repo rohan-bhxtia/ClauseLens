@@ -12,6 +12,7 @@ from clauselens.config import get_settings
 from clauselens.llm.cache import ResponseCache
 from clauselens.llm.router import make_client
 from clauselens.storage import db
+from fastapi.middleware.cors import CORSMiddleware
 
 ROOT = Path(__file__).resolve().parents[3]
 UPLOADS = ROOT / "data" / "uploads"
@@ -19,6 +20,14 @@ DB_PATH = ROOT / "data" / "clauselens.db"
 MAX_BYTES = 10 * 1024 * 1024
 
 app = FastAPI(title="ClauseLens", version="0.7.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def get_conn():

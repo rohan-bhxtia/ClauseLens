@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from clauselens.qa.schema import Answer
 from clauselens.extraction.verify import (
+    find_quote_page,
     verify_quote as day5_verify_quote,
 )
 
@@ -33,10 +34,19 @@ def check_answer(answer: Answer, pages) -> CheckedAnswer:
             grounded=False,
         )
 
-    checks = [
-        verify_quote(citation.quote, citation.page, pages)
-        for citation in answer.citations
-    ]
+    checks = []
+
+    for citation in answer.citations:
+        check = verify_quote(citation.quote, citation.page, pages)
+
+        # Same fix as extraction: take the real page from the PDF text.
+        if check == "wrong_page":
+            real_page = find_quote_page(citation.quote, pages)
+            if real_page is not None:
+                citation.page = real_page
+                check = verify_quote(citation.quote, citation.page, pages)
+
+        checks.append(check)
 
     grounded = all(check == "verified" for check in checks)
 

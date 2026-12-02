@@ -289,9 +289,66 @@ Known gaps:
 
 Build days used: 6 of 13
 
-## Remaining Days
+## Day 7 — DONE (2026-11-28 → 2026-12-02): Question Answering with Citations, Backend API
 
-Day 7 — Question answering with clause citations and backend API.
+Built:
+- `src/clauselens/qa/schema.py` — `Citation` (clause_id, quote, page) and `Answer` (answered / refused). Pydantic rules: answered needs a non-empty answer and at least one citation; refused must have neither
+- `src/clauselens/qa/answer.py` — `answer_question()`: sends the question and retrieved clauses through the existing router with a response schema. No clauses → refuses without calling Gemini; a reply that breaks the rules → refusal
+- `src/clauselens/qa/verify.py` — `check_answer()`: checks every cited quote with the Day 5 verifier; `grounded` is true only if all quotes are verified on their cited pages
+- `src/clauselens/pipeline.py` — connects Days 2–7:
+  - `analyze_document()`: parse → classify → stop if not a residential lease → extract 15 facts → verify quotes → risk rules → human review
+  - `ask_document()`: parse → retrieve top 3 clauses → answer or refuse → verify citations
+- `src/clauselens/storage/db.py` — SQLite tables for documents, analyses and questions
+- `src/clauselens/api/main.py` — FastAPI backend:
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Health check |
+| `POST /documents` | Upload a PDF (max 10 MB, must start with `%PDF`); the ID is a hash of the file, so the same file is stored once |
+| `POST /documents/{id}/analyze` | Run the full analysis and save it |
+| `GET /documents/{id}/analysis` | Return the latest saved analysis |
+| `POST /documents/{id}/ask` | Answer a question (3–500 characters) and save the result |
+
+- `scripts/try_qa.py` — asks one question about one lease from the terminal
+- Tests: `test_qa_schema.py` (7), `test_answer.py` (5, fake router), `test_qa_verify.py` (3), `test_db.py` (6), `test_api.py` (10, mocked pipeline and database)
+
+Test results:
+- 135 passed, 21 warnings (deprecation notices from Docling/Pydantic dependencies); `uv run pytest -q`
+- New this day: 31 tests
+
+Real API run (lease_06, a new 4-page lease uploaded through the API; a manual check, not an accuracy number):
+- Analysis: classified as residential_lease, 15/15 facts returned, 0 extraction errors, 3 risk flags (notice_imbalance, high_deposit, landlord_early_termination)
+- Quote checks: 6 verified, 8 wrong_page, 1 not_applicable; the 8 wrong_page facts went to human review
+- Questions: 9 asked → 6 answered and grounded, 1 answered but not grounded (wrong_page), 2 refused
+- The swimming pool question was correctly refused. The penalty question was wrongly refused: the lease has a late fee of ₹200 per day, but retrieval did not return that clause
+
+Found:
+- lease_06 is split into only 8 clauses, and one holds almost all the terms (about 5,000 characters, pages 1–2). Its headings are inline ("Rent: ...", "Lock-in Period: ..."), so the chunker does not split on them
+- A clause keeps only its starting page, so quotes from page 2 were cited as page 1. This caused the 8 wrong_page results; the quotes themselves exist in the PDF
+- The verifier caught these wrong pages instead of passing them as grounded
+- lease_06 is the first lease with a stated late fee, so `late_fee` can be scored once it has a gold file
+- The local database and an uploaded PDF had been committed to git → untracked, and `data/uploads/` and `data/*.db` are now ignored
+
+Decisions:
+- Refuse rather than guess: an invalid model reply becomes a refusal, with no repair retry for Q&A
+- An answer that fails the quote check is still returned, with `grounded: false`, so the caller can see why
+- The API uses TF-IDF, not the Chroma retriever
+- SQLite for storage: one local file, no server to run
+
+Known gaps:
+- Page numbers are unreliable for clauses that span pages; the chunker needs inline-heading splits or per-block pages
+- The pipeline uses TF-IDF with the question text only, the weakest Day 4 setup (Hit@3 83.6%, against 96.4% for dense with the same queries)
+- Q&A has no gold questions yet, so answer and refusal accuracy are not measured
+- `grounded` only proves the quotes exist on the cited pages, not that they support the answer
+- `pipeline.py` has no unit tests of its own; the API tests mock it
+- Gemini failures (after retries and backup) are not handled in the API: the request returns a 500, and an analysis loses the facts already extracted
+- Every request parses the PDF again
+- No login, and questions can return names and addresses → personal-data protection is Day 8
+- The PDF and database removed from tracking are still in git history
+
+Build days used: 7 of 13
+
+## Remaining Days
 
 Day 8 — Accuracy report, safety tests and personal-data protection.
 
@@ -303,4 +360,4 @@ Days 11–13 — Buffer, catch-up and lease comparison.
 
 ---
 
-**Current milestone:** PDF ingestion, Gemini Router, clause retrieval (Hit@3 = 100%), structured fact extraction with quote verification (status 94.67%, answer 96.30%, 0 fabricated quotes on 5 synthetic leases), lease classifier, rule-based risk checks and human-review flagging are complete. Next is Day 7: question answering with clause citations and backend API.
+**Current milestone:** PDF ingestion, Gemini Router, clause retrieval (Hit@3 = 100%), structured fact extraction with quote verification (status 94.67%, answer 96.30%, 0 fabricated quotes on 5 synthetic leases), lease classifier, rule-based risk checks, human-review flagging, question answering with checked citations and the FastAPI backend are complete. Next is Day 8: accuracy report, safety tests and personal-data protection.

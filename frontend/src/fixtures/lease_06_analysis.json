@@ -1,0 +1,189 @@
+{
+  "doc_type": "residential_lease",
+  "reason": "The document is explicitly titled as a Rent Agreement for a residential property in New Delhi and outlines the terms of tenancy between a landlord and a tenant.",
+  "facts": {
+    "agreement_type": {
+      "status": "found",
+      "answer": "rent",
+      "line": "RENT AGREEMENT",
+      "page": 1
+    },
+    "monthly_rent": {
+      "status": "found",
+      "answer": 28000,
+      "line": "The Tenant shall pay to the Landlord a monthly rent of ₹28,000/- (Rupees Twenty-Eight Thousand only), payable in advance on or before the 5th day of each English calendar month, by bank transfer to the account designated by the Landlord in writing.",
+      "page": 1
+    },
+    "security_deposit": {
+      "status": "found",
+      "answer": 112000,
+      "line": "The Tenant has paid to the Landlord an interest-free refundable security deposit of ₹1,12,000/- (Rupees One Lakh Twelve Thousand only) by bank transfer, the receipt of which the Landlord hereby acknowledges.",
+      "page": 1
+    },
+    "total_length": {
+      "status": "found",
+      "answer": {
+        "amount": 11,
+        "unit": "months"
+      },
+      "line": "Term: The tenancy shall be for a period of eleven (11) months commencing from 1st December, 2026 and ending on 31st October, 2027, unless terminated earlier in accordance with this Agreement.",
+      "page": 1
+    },
+    "lock_in": {
+      "status": "found",
+      "answer": {
+        "amount": 6,
+        "unit": "months"
+      },
+      "line": "Lock-in Period: Both parties agree to a lock-in period of six (6) months from the commencement date.",
+      "page": 1
+    },
+    "lock_in_applies_to": {
+      "status": "found",
+      "answer": "both",
+      "line": "Both parties agree to a lock-in period of six (6) months from the commencement date.",
+      "page": 1
+    },
+    "tenant_notice": {
+      "status": "found",
+      "answer": {
+        "amount": 2,
+        "unit": "months"
+      },
+      "line": "After the lock-in period, the Tenant may terminate this Agreement by giving the Landlord two (2) months' prior notice in writing.",
+      "page": 1
+    },
+    "landlord_notice": {
+      "status": "found",
+      "answer": {
+        "amount": 1,
+        "unit": "months"
+      },
+      "line": "The Landlord may terminate this Agreement by giving the Tenant one (1) month's prior notice in writing.",
+      "page": 1
+    },
+    "tenant_can_leave_early": {
+      "status": "found",
+      "answer": true,
+      "line": "After the lock-in period, the Tenant may terminate this Agreement by giving the Landlord two (2) months' prior notice in writing.",
+      "page": 1
+    },
+    "landlord_can_end_early": {
+      "status": "found",
+      "answer": true,
+      "line": "The Landlord may terminate this Agreement by giving the Tenant one (1) month's prior notice in writing.",
+      "page": 1
+    },
+    "rent_increase": {
+      "status": "found",
+      "answer": {
+        "percent": 8,
+        "when": "on_renewal"
+      },
+      "line": "On renewal, the monthly rent shall be increased by eight percent (8%) over the last rent paid.",
+      "page": 1
+    },
+    "maintenance": {
+      "status": "not_stated",
+      "answer": null,
+      "line": null,
+      "page": null
+    },
+    "deposit_refund_time": {
+      "status": "found",
+      "answer": {
+        "amount": 45,
+        "unit": "days"
+      },
+      "line": "The security deposit shall be refunded to the Tenant within forty-five (45) days of the Tenant vacating the Premises and handing over vacant and peaceful possession, after deducting any unpaid rent, unpaid",
+      "page": 1
+    },
+    "auto_renewal": {
+      "status": "found",
+      "answer": false,
+      "line": "This Agreement may be renewed for a further term by mutual written consent of both parties.",
+      "page": 1
+    },
+    "late_fee": {
+      "status": "found",
+      "answer": 200,
+      "line": "If the rent is not received by the 10th day of the month, the Tenant shall pay a late fee of ₹200/- (Rupees Two Hundred only) for every day of delay, in addition to the rent due.",
+      "page": 1
+    }
+  },
+  "quote_checks": {
+    "agreement_type": "verified",
+    "monthly_rent": "verified",
+    "security_deposit": "verified",
+    "total_length": "verified",
+    "lock_in": "wrong_page",
+    "lock_in_applies_to": "wrong_page",
+    "tenant_notice": "wrong_page",
+    "landlord_notice": "wrong_page",
+    "tenant_can_leave_early": "wrong_page",
+    "landlord_can_end_early": "wrong_page",
+    "rent_increase": "wrong_page",
+    "maintenance": "not_applicable",
+    "deposit_refund_time": "verified",
+    "auto_renewal": "wrong_page",
+    "late_fee": "verified"
+  },
+  "errors": {},
+  "flags": [
+    {
+      "rule_id": "notice_imbalance",
+      "severity": "medium",
+      "message": "Tenant notice period is longer than landlord notice period.",
+      "evidence": "After the lock-in period, the Tenant may terminate this Agreement by giving the Landlord two (2) months' prior notice in writing.",
+      "page": 1
+    },
+    {
+      "rule_id": "high_deposit",
+      "severity": "high",
+      "message": "Security deposit exceeds three times the monthly rent.",
+      "evidence": "The Tenant has paid to the Landlord an interest-free refundable security deposit of ₹1,12,000/- (Rupees One Lakh Twelve Thousand only) by bank transfer, the receipt of which the Landlord hereby acknowledges.",
+      "page": 1
+    },
+    {
+      "rule_id": "landlord_early_termination",
+      "severity": "low",
+      "message": "Landlord has the right to end the agreement early.",
+      "evidence": "The Landlord may terminate this Agreement by giving the Tenant one (1) month's prior notice in writing.",
+      "page": 1
+    }
+  ],
+  "review": [
+    {
+      "field": "lock_in",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "lock_in_applies_to",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "tenant_notice",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "landlord_notice",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "tenant_can_leave_early",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "landlord_can_end_early",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "rent_increase",
+      "reason": "quote not verified"
+    },
+    {
+      "field": "auto_renewal",
+      "reason": "quote not verified"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ class RentIncrease(BaseModel):
     when: Literal["every_year", "on_renewal", "conditional"]
 
 class Maintenance(BaseModel):
-    amount: int
+    amount: int | None = None  # a lease can name the payer without an amount
     payer: Literal["tenant", "landlord", "shared"]
 
 T = TypeVar("T")

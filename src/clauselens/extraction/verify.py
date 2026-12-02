@@ -43,3 +43,21 @@ def verify_quote(fact, page_text: dict[int, str]) -> str:
             return "wrong_page"
 
     return "not_found"
+
+
+def find_quote_page(line: str, page_text: dict[int, str]) -> int | None:
+    """Return the first page whose text contains the quote, or None.
+
+    A clause keeps only its starting page, so a quote from a later page can be
+    cited with the wrong number. The page is looked up in the PDF text instead.
+    """
+    needle = normalize(line)
+
+    if not needle:
+        return None
+
+    for page in sorted(page_text):
+        if needle in normalize(page_text[page]):
+            return page
+
+    return None
