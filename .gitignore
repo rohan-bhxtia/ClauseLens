@@ -10,3 +10,5 @@ learning/
 .cache/
 chroma_db/
 fastapi-learn/
+data/uploads/
+data/*.db
