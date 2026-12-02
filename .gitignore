@@ -9,3 +9,4 @@ scratch/
 learning/
 .cache/
 chroma_db/
+fastapi-learn/
