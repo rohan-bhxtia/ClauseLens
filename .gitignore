@@ -12,3 +12,4 @@ chroma_db/
 fastapi-learn/
 data/uploads/
 data/*.db
+clauselens.sqlite3

@@ -220,7 +220,7 @@ tests/            backend tests
 - **A verified quote is not a verified answer:** the check proves the sentence is in the PDF, not that it fully supports the answer.
 - **Questions can be missed:** it may decline a question the lease does answer, and Q&A accuracy has not been measured yet.
 
-## 🛣️ Next
+## 🛣️ Not built (out of scope for this version)
 
 - [ ] One-command accuracy report
 - [ ] Safety tests
