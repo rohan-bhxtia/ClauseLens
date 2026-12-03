@@ -29,8 +29,7 @@ the clauses worth a closer look, and answers to your own questions.
 
 </div>
 
-DEMO VIDEO:
-(https://github.com/user-attachments/assets/610fb170-4b1f-4887-b3a5-b369a0cc63c0)
+https://github.com/user-attachments/assets/610fb170-4b1f-4887-b3a5-b369a0cc63c0
 
 ---
 
