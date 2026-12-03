@@ -122,52 +122,70 @@ These thresholds are sensible defaults chosen by hand, not legal limits.
 ---
 
 ## 🚀 Run it
- 
-You need [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js](https://nodejs.org/) 20.19+ or 22.12+, and a [Gemini API key](https://aistudio.google.com/apikey).
-You don't need to install Python yourself: uv downloads Python 3.12 if it's missing.
- 
-**Install uv** (skip if `uv --version` already works):
- 
+
+You need [Git](https://git-scm.com/downloads) and a [Gemini API key](https://aistudio.google.com/apikey).
+
+### 1. Install tools (once)
+
+**Windows (PowerShell)**
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+winget install --id OpenJS.NodeJS.LTS -e --source winget
+```
+
+**macOS (Terminal)**
+
 ```bash
-# macOS / Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
- 
-```powershell
-# Windows (PowerShell)
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
- 
-Then **close the terminal and open a new one**, so it can find `uv`.
- 
-**Set up (once):**
- 
+
+Mac users: also install Node.js **LTS** from [nodejs.org](https://nodejs.org/en/download).
+
+Close the terminal and open a new one.
+
+### 2. Download
+
 ```bash
 git clone https://github.com/rohan-bhxtia/ClauseLens.git
 cd ClauseLens
 cp .env.example .env
 ```
- 
-Open `.env` in a text editor and replace `your_key_here` with your Gemini API key. Then:
- 
+
+### 3. 👉 Add your API key here
+
+Open the `.env` file in the `ClauseLens` folder, replace `your_key_here` with your key, and save:
+
+```text
+GEMINI_API_KEY=your_key_here
+```
+
+### 4. Install and run
+
+**Windows (PowerShell)**
+
+```powershell
+uv sync
+npm.cmd install --prefix frontend
+Start-Process powershell -ArgumentList "-NoExit","-Command","uv run uvicorn clauselens.api.main:app" -WorkingDirectory (Get-Location).Path
+npm.cmd run dev --prefix frontend
+```
+
+**macOS (Terminal)**
+
 ```bash
 uv sync
 npm install --prefix frontend
+(
+  uv run uvicorn clauselens.api.main:app &
+  trap "kill $! 2>/dev/null" EXIT INT TERM
+  npm run dev --prefix frontend
+)
 ```
- 
-**Start the app** (two terminals, both inside the `ClauseLens` folder):
- 
-```bash
-# Terminal 1: the API
-uv run uvicorn clauselens.api.main:app --reload
- 
-# Terminal 2: the web app
-npm run dev --prefix frontend
-```
- 
-Open **http://localhost:5173** and upload a sample lease, such as `data/lease_02.pdf`.
-The first analysis is the slowest, because the PDF-reading models download on first use.
 
+Open **http://localhost:5173**. If it says "API offline", wait a few seconds and refresh.
+
+**Run it again later:** go into the `ClauseLens` folder and repeat step 4.
 </details>
 
 <details>
