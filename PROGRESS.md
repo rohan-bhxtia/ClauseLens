@@ -14,7 +14,7 @@ Started: 2026-10-19 · Plan: 10 build days + 3 buffer days (counting build days,
 | v0.6 | 6 | Classifier (is this a lease?) + risk checks + human review of unsure answers |
 | v0.7 | 7 | Ask questions, get answers with clause citations; backend API |
 | v0.8 | 8 | One-command accuracy report; safety tests; hide personal data |
-| v0.9 | 9 | Web page + Docker |
+| v0.9 | 9 | Web page |
 | v1.0 | 10 | GitHub-ready: README, diagram, real numbers, demo |
 | extra | 11–13 | Catch up first; then compare two leases |
 
@@ -348,16 +348,57 @@ Known gaps:
 
 Build days used: 7 of 13
 
+## Day 9 — DONE (2026-12-02 → 2026-12-03): Web Page, Page-Number Fix, README
+
+Done before Day 8, which is still open.
+
+Built:
+- `frontend/` — React (Vite) web app on top of the Day 7 API:
+  - Upload by file picker or drag and drop, with PDF and 10 MB checks
+  - Progress screen with a timer and a cancel button
+  - Summary tiles: risk flags, terms found, needs review
+  - Risk flags sorted by severity, with the quoted line and page
+  - 15 key terms in groups, each with its quote, page and check result, plus a "needs review" filter
+  - Ask panel with suggested questions, citations and a clear "Not answered" state
+  - Reopens the last analysis after a refresh; shows when the API is offline
+- `find_quote_page()` in `extraction/verify.py` — when a quote exists on a different page from the one cited, the real page is taken from the PDF text. Used for both facts and Q&A citations
+- CORS setting in the API for `http://localhost:5173`
+- `README.md` rewritten: setup and run commands, how it works, results, API, known limits, and a place for the demo video
+- Tests: `test_page_fix.py` (5) and `frontend/src/format.test.js` (9)
+
+Test results:
+- Backend: 140 passed, 21 warnings (`uv run pytest -q`)
+- Web app: 9 passed (`npm test`); production build works
+- `eval/score_extraction.py` gives the same run-1 numbers as Day 5
+- Manual check with real Gemini: one question on lease_01 was answered and its quote verified. The primary model returned a 503 and the backup model answered
+
+Found:
+- "All quotes found in the PDF" sounded like the answer itself was proven → the badge now says "Quotes exist in the PDF", with a note to check that they cover the whole answer
+
+Decisions:
+- Docker removed: the project runs with two commands (uvicorn and Vite)
+- The API allows only `http://localhost:5173`, so Vite stops with an error if that port is busy instead of moving to another
+
+Closed from Day 7:
+- Wrong page numbers for clauses that span pages are now corrected when the quote exists in the PDF. The chunker itself is unchanged, so leases with inline headings still become a few very large clauses
+
+Known gaps:
+- lease_06 analysis has not been recorded again since the page fix; the saved fixture is from before it
+- If the same quote appears on several pages, a wrong citation is corrected to the first one
+- The web app has tests for formatting only, not for the screens
+- Measured results used dense retrieval, but the app still uses TF-IDF with the question text only
+- The remaining Day 7 gaps still apply (Q&A not measured, Gemini failures return a 500, PDF parsed on every request, no login)
+
+Build days used: 8 of 13
+
 ## Remaining Days
 
-Day 8 — Accuracy report, safety tests and personal-data protection.
+Day 8 — Accuracy report, safety tests and personal-data protection. **Not started.**
 
-Day 9 — Web page and Docker.
-
-Day 10 — README, architecture diagram, measured results and demo.
+Day 10 — README and architecture diagram done on Day 9. Demo video still to add.
 
 Days 11–13 — Buffer, catch-up and lease comparison.
 
 ---
 
-**Current milestone:** PDF ingestion, Gemini Router, clause retrieval (Hit@3 = 100%), structured fact extraction with quote verification (status 94.67%, answer 96.30%, 0 fabricated quotes on 5 synthetic leases), lease classifier, rule-based risk checks, human-review flagging, question answering with checked citations and the FastAPI backend are complete. Next is Day 8: accuracy report, safety tests and personal-data protection.
+**Current milestone:** ClauseLens works end to end in the browser: upload a lease, see 15 key terms with checked quotes, risk flags and items to review, and ask questions with citations. Extraction on 5 synthetic leases: status 94.67%, answer 96.30%, 57/57 quotes verified. Next: the demo video, then Day 8 (accuracy report, safety tests and personal-data protection).

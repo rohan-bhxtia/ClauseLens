@@ -30,9 +30,14 @@ function Answer({ item }) {
       <div>
         <Badge tone={grounded ? "good" : "warn"}>
           {grounded
-            ? "All quotes found in the PDF"
+            ? "Quotes exist in the PDF"
             : "Some quotes could not be matched to the PDF"}
         </Badge>
+        {grounded && (
+          <p className="muted small">
+            This only confirms the quotes are real. Check that they cover every part of the answer.
+          </p>
+        )}
       </div>
       {answer.citations.map((c, i) => (
         <Quote key={i} text={c.quote} page={c.page} check={checks[i]} />

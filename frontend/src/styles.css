@@ -80,6 +80,7 @@ h3 { font-size: 1.02rem; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 code { font: 0.86em ui-monospace, Menlo, Consolas, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
 .muted { color: var(--muted); }
+.small { font-size: 0.85rem; margin: 6px 0 0; }
 .note { color: var(--muted); font-size: 0.86rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
