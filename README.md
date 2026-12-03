@@ -1,58 +1,106 @@
 <div align="center">
 
-# 🔍 ClauseLens
+<img src="docs/banner.svg" alt="ClauseLens: know what you're signing before you sign it" width="100%">
 
-### Know what you're signing before you sign it.
+<br><br>
 
 Upload an Indian rental agreement. Get the key terms, the **exact sentence and page** behind each one,<br>
 the clauses worth a closer look, and answers to your own questions.
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
-![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=googlegemini&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 
-[Run it](#-run-it) · [How it works](#-how-it-works) · [Results](#-results) · [Limits](#-known-limits)
+**[🎬 Demo](#-demo)** &nbsp;•&nbsp; **[✨ Features](#-what-it-does)** &nbsp;•&nbsp; **[🧠 Architecture](#-architecture)** &nbsp;•&nbsp; **[🚀 Run it](#-run-it)** &nbsp;•&nbsp; **[📊 Results](#-results)** &nbsp;•&nbsp; **[⚠️ Limits](#-known-limits)**
 
 </div>
-
-<!-- DEMO: drag a screenshot or .mp4 into this file on github.com and put the link it creates right here. -->
 
 > [!NOTE]
 > Informational only. Not legal advice.
 
+---
+
+## 🎬 Demo
+
+<div align="center">
+
+**Upload a lease → review the terms and their sources → check risk flags → ask a question**
+
+</div>
+
+[<!-- DEMO VIDEO
+](https://github.com/user-attachments/assets/610fb170-4b1f-4887-b3a5-b369a0cc63c0)
+
+---
+
 ## ✨ What it does
 
-| | |
-|---|---|
-| 📄 **Reads the lease** | Pulls out 15 key terms: rent, deposit, lock-in, notice, rent increase, late fee and more |
-| 🔎 **Shows its source** | Every term comes with the quoted sentence and its page |
-| ✅ **Checks the AI** | Each quote is looked up in the PDF, so an invented quote gets caught |
-| 🚩 **Flags risks** | Fixed Python rules decide, not AI opinion, so the same terms always give the same flags |
-| 💬 **Answers questions** | Cites the lease, or says so when the answer isn't there |
+<table>
+<tr>
+<td width="33%" valign="top"><h3>📄 Reads the lease</h3>Pulls out 15 key terms: rent, deposit, lock-in, notice, rent increase, late fee and more.</td>
+<td width="33%" valign="top"><h3>🔎 Shows its source</h3>Every term comes with the quoted sentence and its page.</td>
+<td width="33%" valign="top"><h3>✅ Checks the AI</h3>Each quote is looked up in the PDF, so an invented quote gets caught.</td>
+</tr>
+<tr>
+<td valign="top"><h3>🚩 Flags risks</h3>Fixed Python rules decide, not AI opinion. Same terms, same flags.</td>
+<td valign="top"><h3>💬 Answers questions</h3>Cites the lease, or says so when the answer isn't there.</td>
+<td valign="top"><h3>📝 Lists what to review</h3>A needs-review list shows what to double-check.</td>
+</tr>
+</table>
 
-## 🧠 How it works
+---
+
+## 🧠 Architecture
 
 ```mermaid
-flowchart TD
-    A([📄 Lease PDF]) --> B[Read and split into clauses<br/>Docling]
-    B --> C{Residential lease?}
-    C -- No --> X([Stop and explain why])
-    C -- Yes --> D[Find relevant clauses]
-    D --> E[Extract 15 terms<br/>Gemini + Pydantic]
-    E --> F[Check every quote<br/>against the PDF]
-    F --> G[Risk rules<br/>plain Python]
-    F --> H[Needs-review list]
-    G --> I([🖥️ Web app])
-    H --> I
+flowchart TB
+    UI["🖥️ React web app"] <--> API["⚡ FastAPI"]
 
-    classDef ai fill:#e8f0fe,stroke:#4285f4,color:#1a1a1a;
-    classDef code fill:#e6f4ea,stroke:#34a853,color:#1a1a1a;
-    class E ai;
-    class B,D,F,G,H code;
+    subgraph ANALYZE["📑 Analyze a lease"]
+        direction TB
+        A["📄 Lease PDF"] --> B["Read and split into clauses<br/>Docling"]
+        B --> C{"Residential lease?"}
+        C -- No --> X["Stop and explain why"]
+        C -- Yes --> D["Find relevant clauses"]
+        D --> E["Extract 15 terms<br/>Gemini + Pydantic"]
+        E --> F["Check every quote against the PDF"]
+        F --> G["🚩 Risk rules"]
+        F --> H["📝 Needs-review list"]
+    end
+
+    subgraph ASK["💬 Ask a question"]
+        direction TB
+        Q["Find relevant clauses"] --> R["Answer with citations"]
+    end
+
+    API --> A
+    API --> Q
+    G --> DB[("🗄️ SQLite")]
+    H --> DB
+
+    classDef ai fill:#dbeafe,stroke:#2563eb,color:#0f172a;
+    classDef code fill:#dcfce7,stroke:#16a34a,color:#0f172a;
+    class E,R ai;
+    class B,D,F,G,H,Q code;
 ```
 
-🟦 AI step &nbsp;·&nbsp; 🟩 plain code. **The AI only extracts. Code does the checking and the judging.**
+<div align="center">
+
+🟦 AI step &nbsp;·&nbsp; 🟩 plain code
+
+**The AI reads and answers. Code verifies the quotes and judges the risks.**
+
+</div>
+
+| Layer | Tools | Job |
+|---|---|---|
+| **Interface** | React | Upload, results and questions |
+| **API** | FastAPI | Connects the web app to the pipeline |
+| **Parsing** | Docling | PDF to text to clauses |
+| **AI** | Gemini + Pydantic | Structured term extraction and answers |
+| **Checks** | Plain Python | Quote verification and risk rules |
+| **Storage** | SQLite | Saved analyses |
 
 Gemini calls retry on temporary failures, switch to a backup model, and are cached.
 
@@ -71,6 +119,8 @@ Gemini calls retry on temporary failures, switch to a backup model, and are cach
 These thresholds are sensible defaults chosen by hand, not legal limits.
 
 </details>
+
+---
 
 ## 🚀 Run it
 
@@ -118,6 +168,8 @@ Interactive docs are at **http://127.0.0.1:8000/docs** while the API runs.
 | `POST /documents/{id}/ask` | Ask a question about the lease |
 
 </details>
+
+---
 
 ## 📊 Results
 
@@ -171,6 +223,8 @@ data/             5 synthetic sample leases
 
 </details>
 
+---
+
 ## ⚠️ Known limits
 
 - **Privacy:** lease text is sent to Google's Gemini API, and uploads are stored unencrypted on your machine. Personal details are not hidden, so use a sample lease.
@@ -181,3 +235,5 @@ data/             5 synthetic sample leases
 **Not built yet:** one-command accuracy report · safety tests · personal-data protection · comparing two leases
 
 The full build log, including mistakes and decisions, is in [PROGRESS.md](PROGRESS.md).
+
+
