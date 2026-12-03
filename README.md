@@ -122,34 +122,51 @@ These thresholds are sensible defaults chosen by hand, not legal limits.
 ---
 
 ## 🚀 Run it
-
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js](https://nodejs.org/) 20.19+ or 22.12+, and a [Gemini API key](https://aistudio.google.com/apikey).
-
+ 
+You need [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js](https://nodejs.org/) 20.19+ or 22.12+, and a [Gemini API key](https://aistudio.google.com/apikey).
+You don't need to install Python yourself: uv downloads Python 3.12 if it's missing.
+ 
+**Install uv** (skip if `uv --version` already works):
+ 
 ```bash
-# 1. Set up (once)
-git clone https://github.com/rohan-bhxtia/ClauseLens.git && cd ClauseLens
-echo "GEMINI_API_KEY=your_key_here" > .env
-uv sync && npm install --prefix frontend
-
-# 2. Start the API (terminal 1)
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+ 
+```powershell
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+ 
+Then **close the terminal and open a new one**, so it can find `uv`.
+ 
+**Set up (once):**
+ 
+```bash
+git clone https://github.com/rohan-bhxtia/ClauseLens.git
+cd ClauseLens
+cp .env.example .env
+```
+ 
+Open `.env` in a text editor and replace `your_key_here` with your Gemini API key. Then:
+ 
+```bash
+uv sync
+npm install --prefix frontend
+```
+ 
+**Start the app** (two terminals, both inside the `ClauseLens` folder):
+ 
+```bash
+# Terminal 1: the API
 uv run uvicorn clauselens.api.main:app --reload
-
-# 3. Start the web app (terminal 2)
+ 
+# Terminal 2: the web app
 npm run dev --prefix frontend
 ```
-
+ 
 Open **http://localhost:5173** and upload a sample lease, such as `data/lease_02.pdf`.
 The first analysis is the slowest, because the PDF-reading models download on first use.
-
-<details>
-<summary><b>Something not working?</b></summary>
-
-| Problem | Fix |
-|---|---|
-| Page says "API offline" | Start the API (step 2), and open `localhost:5173`, not `127.0.0.1:5173` |
-| `gemini_api_key` "Field required" | Create `.env` in the project root and start the API from there |
-| Port 8000 or 5173 in use | Find it with `lsof -i :8000`, then stop it |
-| Server error during analysis | Gemini may be busy or your free-tier limit reached. Wait a minute and retry |
 
 </details>
 
