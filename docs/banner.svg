@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="ClauseLens: know what you're signing before you sign it">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
+  <rect width="1200" height="300" rx="20" fill="url(#g)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="80" y="140" font-size="76" font-weight="700" fill="#ffffff">ClauseLens</text>
+    <text x="84" y="190" font-size="26" fill="#cbd5e1">Know what you're signing before you sign it.</text>
+    <text x="84" y="235" font-size="18" fill="#7dd3fc">Key terms  ·  Quoted sources  ·  Risk flags  ·  Q&amp;A</text>
+  </g>
+  <g transform="translate(870 45)">
+    <rect width="170" height="212" rx="12" fill="#f8fafc"/>
+    <g fill="#cbd5e1"><rect x="22" y="28" width="95" height="10" rx="5"/><rect x="22" y="56" width="126" height="8" rx="4"/><rect x="22" y="76" width="110" height="8" rx="4"/><rect x="22" y="136" width="126" height="8" rx="4"/><rect x="22" y="156" width="90" height="8" rx="4"/><rect x="22" y="176" width="115" height="8" rx="4"/></g>
+    <rect x="16" y="96" width="138" height="24" rx="5" fill="#fde68a"/>
+    <rect x="22" y="104" width="120" height="8" rx="4" fill="#b45309"/>
+    <circle cx="150" cy="140" r="52" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="10"/>
+    <path d="M188 178 L232 222" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>
