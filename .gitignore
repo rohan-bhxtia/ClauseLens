@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+1.py
+scratch/
+.DS_Store
+learning/
+.cache/
+chroma_db/
+fastapi-learn/
+data/uploads/
+data/*.db
+clauselens.sqlite3

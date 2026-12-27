@@ -8,6 +8,8 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "docling==2.142.1",
+    "docling-parse==7.23.0",
     "pydantic>=2.14.4",
 ]
 
