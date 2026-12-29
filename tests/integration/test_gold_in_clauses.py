@@ -8,7 +8,7 @@ import pytest
 from clauselens_v2.ingest.chunker import groupBlocks_toClauses
 from clauselens_v2.ingest.parser import normalize, parse_pdf
 
-ROOT = Path(__file__).parents[2]
+ROOT = Path(__file__).parents[1]
 GOLD_FILES = sorted((ROOT / "eval" / "gold").glob("lease_*.json"))
 
 
