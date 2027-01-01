@@ -32,4 +32,3 @@ def hit_at_k(
             return True
 
     return False
-######
